@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional drone photography and video services in Paphos, Cyprus. Stunning aerial visuals for real estate, hotels, and businesses. Fully insured & compliant.">
+    <meta name="keywords" content="drone photography Paphos, aerial video Cyprus, real estate photography, hotel photography, drone services Cyprus">
+    <meta name="author" content="Paphos Drone Visuals">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="Paphos Drone Visuals - Aerial Photos & Videos">
+    <meta property="og:description" content="Professional drone photography & cinematic videos for Paphos businesses">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_CY">
+
+    <!-- Local Business Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Paphos Drone Visuals",
+        "description": "Professional drone photography and video services",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Paphos",
+            "addressCountry": "CY"
+        },
+        "telephone": "+357-99-123456",
+        "email": "hello@paphosdronevisuals.com",
+        "priceRange": "€€"
+    }
+    </script>
+
+    <title>Paphos Drone Visuals | Professional Aerial Photography & Video in Cyprus</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Custom animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Hero background with gradient overlay */
+        .hero-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #1e40af 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23f59e0b" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,149.3C960,160,1056,160,1152,138.7C1248,117,1344,75,1392,53.3L1440,32L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        /* Image hover zoom effect */
+        .portfolio-item {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .portfolio-item img {
+            transition: transform 0.5s ease;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(30, 58, 138, 0.9), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        /* Pricing card hover effect */
+        .pricing-card {
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .mobile-menu.active {
+            max-height: 500px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        /* Lazy load blur effect */
+        img[loading="lazy"] {
+            filter: blur(10px);
+            transition: filter 0.3s;
+        }
+
+        img[loading="lazy"].loaded {
+            filter: blur(0);
+        }
+
+        /* Timeline connector */
+        .timeline-step::after {
+            content: '';
+            position: absolute;
+            top: 2.5rem;
+            left: 50%;
+            width: 2px;
+            height: calc(100% + 2rem);
+            background: linear-gradient(to bottom, #f59e0b, transparent);
+        }
+
+        .timeline-step:last-child::after {
+            display: none;
+        }
+
+        /* Testimonial carousel */
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .testimonial-slide {
+            min-width: 100%;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/95 backdrop-blur-sm shadow-md z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold text-blue-900">
+                        <span class="text-amber-500">⚡</span> Paphos Drone Visuals
+                    </span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#portfolio" class="text-gray-700 hover:text-blue-900 transition">Portfolio</a>
+                    <a href="#packages" class="text-gray-700 hover:text-blue-900 transition">Packages</a>
+                    <a href="#process" class="text-gray-700 hover:text-blue-900 transition">Process</a>
+                    <a href="#about" class="text-gray-700 hover:text-blue-900 transition">About</a>
+                    <a href="https://wa.me/35799123456" target="_blank" class="bg-amber-500 text-white px-6 py-2 rounded-full font-semibold hover:bg-amber-600 transition">
+                        WhatsApp
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-gray-700 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="mobile-menu md:hidden">
+                <div class="px-2 pt-2 pb-3 space-y-1">
+                    <a href="#portfolio" class="block px-3 py-2 text-gray-700 hover:bg-blue-50 rounded">Portfolio</a>
+                    <a href="#packages" class="block px-3 py-2 text-gray-700 hover:bg-blue-50 rounded">Packages</a>
+                    <a href="#process" class="block px-3 py-2 text-gray-700 hover:bg-blue-50 rounded">Process</a>
+                    <a href="#about" class="block px-3 py-2 text-gray-700 hover:bg-blue-50 rounded">About</a>
+                    <a href="https://wa.me/35799123456" target="_blank" class="block px-3 py-2 bg-amber-500 text-white rounded text-center mt-2">
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-bg min-h-screen flex items-center justify-center relative pt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+            <div class="fade-in-up">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+                    Stunning Aerial Visuals<br>for Paphos Businesses
+                </h1>
+                <p class="text-xl sm:text-2xl text-blue-100 mb-8 max-w-3xl mx-auto">
+                    Professional drone photos & cinematic videos for real estate, hotels, and venues.<br>
+                    <span class="text-amber-400 font-semibold">Fully insured & compliant.</span>
+                </p>
+
+                <!-- CTAs -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+                    <a href="#packages" class="bg-amber-500 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-amber-600 transition transform hover:scale-105 shadow-lg">
+                        Get My Pricing
+                    </a>
+                    <button id="portfolio-video-btn" class="bg-white text-blue-900 px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-100 transition transform hover:scale-105 shadow-lg">
+                        Watch Portfolio ▶
+                    </button>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4 text-white">
+                        <div class="text-3xl mb-2">🚁</div>
+                        <div class="font-semibold">DJI Mavic Pro</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4 text-white">
+                        <div class="text-3xl mb-2">🛡️</div>
+                        <div class="font-semibold">Fully Insured</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4 text-white">
+                        <div class="text-3xl mb-2">⚡</div>
+                        <div class="font-semibold">48hr Delivery</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4 text-white">
+                        <div class="text-3xl mb-2">📍</div>
+                        <div class="font-semibold">Local Expert</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 float-animation">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO GALLERY -->
+    <section id="portfolio" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-blue-900 mb-4">Real Results for Paphos Businesses</h2>
+                <p class="text-xl text-gray-600">See how we showcase properties and venues</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Portfolio Item 1 -->
+                <div class="portfolio-item rounded-lg overflow-hidden shadow-lg bg-white">
+                    <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=800&h=600&fit=crop"
+                         alt="Luxury villa aerial view in Paphos"
+                         loading="lazy"
+                         class="w-full h-64 object-cover">
+                    <div class="portfolio-overlay">
+                        <div class="text-center">
+                            <span class="bg-amber-500 text-white px-4 py-2 rounded-full text-sm font-semibold">Real Estate</span>
+                            <div class="text-white text-4xl mt-4">▶</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 2 -->
+                <div class="portfolio-item rounded-lg overflow-hidden shadow-lg bg-white">
+                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&h=600&fit=crop"
+                         alt="Luxury beachfront property Cyprus"
+                         loading="lazy"
+                         class="w-full h-64 object-cover">
+                    <div class="portfolio-overlay">
+                        <div class="text-center">
+                            <span class="bg-amber-500 text-white px-4 py-2 rounded-full text-sm font-semibold">Real Estate</span>
+                            <div class="text-white text-4xl mt-4">▶</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 3 -->
+                <div class="portfolio-item rounded-lg overflow-hidden shadow-lg bg-white">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=600&fit=crop"
+                         alt="Hotel aerial photography Paphos"
+                         loading="lazy"
+                         class="w-full h-64 object-cover">
+                    <div class="portfolio-overlay">
+                        <div class="text-center">
+                            <span class="bg-blue-600 text-white px-4 py-2 rounded-full text-sm font-semibold">Hotel</span>
+                            <div class="text-white text-4xl mt-4">▶</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 4 -->
+                <div class="portfolio-item rounded-lg overflow-hidden shadow-lg bg-white">
+                    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800&h=600&fit=crop"
+                         alt="Beach bar restaurant aerial video"
+                         loading="lazy"
+                         class="w-full h-64 object-cover">
+                    <div class="portfolio-overlay">
+                        <div class="text-center">
+                            <span class="bg-blue-600 text-white px-4 py-2 rounded-full text-sm font-semibold">Venue</span>
+                            <div class="text-white text-4xl mt-4">▶</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 5 -->
+                <div class="portfolio-item rounded-lg overflow-hidden shadow-lg bg-white">
+                    <img src="https://images.unsplash.com/photo-1580837119756-563d608dd119?w=800&h=600&fit=crop"
+                         alt="Paphos harbor aerial photography"
+                         loading="lazy"
+                         class="w-full h-64 object-cover">
+                    <div class="portfolio-overlay">
+                        <div class="text-center">
+                            <span class="bg-green-600 text-white px-4 py-2 rounded-full text-sm font-semibold">Scenic</span>
+                            <div class="text-white text-4xl mt-4">▶</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 6 -->
+                <div class="portfolio-item rounded-lg overflow-hidden shadow-lg bg-white">
+                    <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&h=600&fit=crop"
+                         alt="Cyprus coastline cliffs drone video"
+                         loading="lazy"
+                         class="w-full h-64 object-cover">
+                    <div class="portfolio-overlay">
+                        <div class="text-center">
+                            <span class="bg-green-600 text-white px-4 py-2 rounded-full text-sm font-semibold">Scenic</span>
+                            <div class="text-white text-4xl mt-4">▶</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PACKAGES SECTION -->
+    <section id="packages" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-blue-900 mb-4">Choose Your Package</h2>
+                <p class="text-xl text-gray-600">Transparent pricing for every business need</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Package 1 -->
+                <div class="pricing-card bg-white rounded-2xl shadow-xl p-8 border-2 border-gray-200">
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold text-blue-900 mb-2">Real Estate Lite</h3>
+                        <div class="text-5xl font-bold text-blue-900 mb-2">€179</div>
+                        <p class="text-gray-500">Perfect for listings</p>
+                    </div>
+
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-green-500 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-700">12 aerial photos (high-res)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-green-500 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-700">30s highlight reel</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-green-500 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-700">48hr delivery</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-green-500 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-700">Full commercial rights</span>
+                        </li>
+                    </ul>
+
+                    <a href="https://wa.me/35799123456?text=Hi!%20I'm%20interested%20in%20the%20Real%20Estate%20Lite%20package"
+                       target="_blank"
+                       class="block w-full bg-blue-900 text-white text-center py-3 rounded-full font-semibold hover:bg-blue-800 transition">
+                        Book Now
+                    </a>
+                </div>
+
+                <!-- Package 2 - Featured -->
+                <div class="pricing-card bg-gradient-to-br from-blue-900 to-blue-700 rounded-2xl shadow-2xl p-8 border-4 border-amber-500 transform md:scale-105 relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-amber-500 text-white px-4 py-1 rounded-full text-sm font-bold">
+                        MOST POPULAR
+                    </div>
+
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold text-white mb-2">Business Social Pack</h3>
+                        <div class="text-5xl font-bold text-white mb-2">€249</div>
+                        <p class="text-blue-200">Complete social media kit</p>
+                    </div>
+
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-amber-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-white">20 photos (drone + ground)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-amber-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-white">3x vertical Reels (15-30s)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-amber-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-white">1x 60s hero video</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-amber-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-white">Music licensing included</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-amber-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-white">48hr delivery</span>
+                        </li>
+                    </ul>
+
+                    <a href="https://wa.me/35799123456?text=Hi!%20I'm%20interested%20in%20the%20Business%20Social%20Pack"
+                       target="_blank"
+                       class="block w-full bg-amber-500 text-white text-center py-3 rounded-full font-semibold hover:bg-amber-600 transition">
+                        Book Now
+                    </a>
+                </div>
+
+                <!-- Package 3 -->
+                <div class="pricing-card bg-white rounded-2xl shadow-xl p-8 border-2 border-gray-200">
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold text-blue-900 mb-2">Monthly Content</h3>
+                        <div class="text-5xl font-bold text-blue-900 mb-2">€399<span class="text-2xl">/mo</span></div>
+                        <p class="text-gray-500">Stay-ahead subscription</p>
+                    </div>
+
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-green-500 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-700">1x monthly drone session</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-green-500 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-700">5x social reels</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-green-500 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-700">25 photos</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-green-500 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-700">Priority scheduling</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-green-500 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-700">Cancel anytime</span>
+                        </li>
+                    </ul>
+
+                    <a href="https://wa.me/35799123456?text=Hi!%20I'm%20interested%20in%20the%20Monthly%20Content%20package"
+                       target="_blank"
+                       class="block w-full bg-blue-900 text-white text-center py-3 rounded-full font-semibold hover:bg-blue-800 transition">
+                        Book Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="process" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-blue-900 mb-4">Simple 4-Step Process</h2>
+                <p class="text-xl text-gray-600">From booking to bookings increase</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Step 1 -->
+                <div class="timeline-step relative text-center">
+                    <div class="bg-amber-500 w-16 h-16 rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">
+                        1
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-2">Book Your Slot</h3>
+                    <p class="text-gray-600">Quick WhatsApp chat or call to schedule. Flexible timing.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="timeline-step relative text-center">
+                    <div class="bg-amber-500 w-16 h-16 rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">
+                        2
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-2">We Shoot Within 48hrs</h3>
+                    <p class="text-gray-600">I arrive on-site with professional equipment (weather permitting).</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="timeline-step relative text-center">
+                    <div class="bg-amber-500 w-16 h-16 rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">
+                        3
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-2">Receive Edited Content</h3>
+                    <p class="text-gray-600">Professionally edited photos + videos delivered digitally.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="timeline-step relative text-center">
+                    <div class="bg-green-500 w-16 h-16 rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">
+                        ✓
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-2">Watch Bookings Increase</h3>
+                    <p class="text-gray-600">Stand out on listings, social media, and marketing materials.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-20 bg-blue-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">What Clients Say</h2>
+                <p class="text-xl text-blue-200">Real results from Paphos businesses</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="overflow-hidden relative">
+                    <div class="testimonial-track" id="testimonial-track">
+                        <!-- Testimonial 1 -->
+                        <div class="testimonial-slide px-4">
+                            <div class="bg-white rounded-2xl p-8 shadow-xl">
+                                <div class="flex items-center mb-6">
+                                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&h=100&fit=crop"
+                                         alt="Client testimonial"
+                                         class="w-16 h-16 rounded-full object-cover mr-4">
+                                    <div>
+                                        <h4 class="font-bold text-blue-900">Maria K.</h4>
+                                        <p class="text-gray-600">Real Estate Agent</p>
+                                    </div>
+                                </div>
+                                <div class="text-yellow-400 text-2xl mb-4">★★★★★</div>
+                                <p class="text-gray-700 text-lg italic">"Doubled our villa inquiries within 2 weeks! The aerial shots make our listings stand out on Airbnb and booking.com. Absolute game-changer."</p>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 2 -->
+                        <div class="testimonial-slide px-4">
+                            <div class="bg-white rounded-2xl p-8 shadow-xl">
+                                <div class="flex items-center mb-6">
+                                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop"
+                                         alt="Client testimonial"
+                                         class="w-16 h-16 rounded-full object-cover mr-4">
+                                    <div>
+                                        <h4 class="font-bold text-blue-900">Andreas P.</h4>
+                                        <p class="text-gray-600">Hotel Owner</p>
+                                    </div>
+                                </div>
+                                <div class="text-yellow-400 text-2xl mb-4">★★★★★</div>
+                                <p class="text-gray-700 text-lg italic">"Perfect for Instagram - our engagement increased 30% after posting the drone videos. Guests always mention the stunning views now."</p>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 3 -->
+                        <div class="testimonial-slide px-4">
+                            <div class="bg-white rounded-2xl p-8 shadow-xl">
+                                <div class="flex items-center mb-6">
+                                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop"
+                                         alt="Client testimonial"
+                                         class="w-16 h-16 rounded-full object-cover mr-4">
+                                    <div>
+                                        <h4 class="font-bold text-blue-900">Elena S.</h4>
+                                        <p class="text-gray-600">Beach Bar Manager</p>
+                                    </div>
+                                </div>
+                                <div class="text-yellow-400 text-2xl mb-4">★★★★★</div>
+                                <p class="text-gray-700 text-lg italic">"The monthly package keeps our social media fresh. Tourists find us through Instagram now - best marketing investment we've made!"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carousel controls -->
+                <div class="flex justify-center mt-8 space-x-2">
+                    <button class="testimonial-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition" data-slide="0"></button>
+                    <button class="testimonial-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition" data-slide="1"></button>
+                    <button class="testimonial-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition" data-slide="2"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=600&fit=crop"
+                         alt="Drone photographer Paphos"
+                         class="rounded-2xl shadow-xl">
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-4xl font-bold text-blue-900 mb-6">Why Choose Me?</h2>
+                    <p class="text-xl text-gray-700 mb-6">
+                        Paphos local with <span class="font-semibold text-amber-500">5+ years</span> in web development & marketing, now combining that expertise with <span class="font-semibold text-amber-500">professional drone photography</span>.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-6">
+                        I don't just fly drones — I create <strong>content that converts visitors to customers</strong>. Every shot is planned to showcase your property's best angles, lighting, and unique selling points.
+                    </p>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <svg class="w-6 h-6 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-700">DJI Mavic Pro certified pilot</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-6 h-6 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-700">Fully insured & compliant with Cyprus regulations</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-6 h-6 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-700">Marketing background = content that sells</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FOOTER SECTION -->
+    <section class="py-20 bg-gradient-to-br from-blue-900 to-blue-700 text-center">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Ready to Elevate Your Business?</h2>
+            <p class="text-xl text-blue-100 mb-10">Stand out from competitors with stunning aerial content</p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+                <a href="https://wa.me/35799123456?text=Hi!%20I'd%20like%20to%20book%20a%20drone%20session"
+                   target="_blank"
+                   class="bg-green-500 text-white px-10 py-4 rounded-full text-xl font-semibold hover:bg-green-600 transition transform hover:scale-105 shadow-lg inline-flex items-center justify-center">
+                    <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                    WhatsApp Me
+                </a>
+                <a href="mailto:hello@paphosdronevisuals.com"
+                   class="bg-white text-blue-900 px-10 py-4 rounded-full text-xl font-semibold hover:bg-gray-100 transition transform hover:scale-105 shadow-lg">
+                    📧 hello@paphosdronevisuals.com
+                </a>
+            </div>
+
+            <p class="text-blue-200">📞 +357 99 123456 • 📍 Paphos, Cyprus</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-blue-950 text-blue-200 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p>&copy; 2026 Paphos Drone Visuals. All rights reserved.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Terms of Service</a>
+                    <a href="https://wa.me/35799123456" target="_blank" class="hover:text-white transition">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Modal -->
+    <div id="video-modal" class="modal">
+        <div class="modal-content">
+            <button id="close-modal" class="absolute top-4 right-4 text-white text-4xl hover:text-gray-300 z-50">
+                &times;
+            </button>
+            <div class="bg-white rounded-lg p-8 max-w-2xl">
+                <h3 class="text-2xl font-bold text-blue-900 mb-4">Portfolio Video</h3>
+                <div class="aspect-video bg-gray-900 rounded-lg flex items-center justify-center">
+                    <p class="text-white text-lg">
+                        🎬 Portfolio showreel would appear here<br>
+                        <span class="text-sm text-gray-400">(Replace with actual video embed)</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Video modal
+        const portfolioVideoBtn = document.getElementById('portfolio-video-btn');
+        const videoModal = document.getElementById('video-modal');
+        const closeModal = document.getElementById('close-modal');
+
+        portfolioVideoBtn.addEventListener('click', () => {
+            videoModal.classList.add('active');
+        });
+
+        closeModal.addEventListener('click', () => {
+            videoModal.classList.remove('active');
+        });
+
+        videoModal.addEventListener('click', (e) => {
+            if (e.target === videoModal) {
+                videoModal.classList.remove('active');
+            }
+        });
+
+        // Testimonial carousel
+        let currentSlide = 0;
+        const testimonialTrack = document.getElementById('testimonial-track');
+        const dots = document.querySelectorAll('.testimonial-dot');
+
+        function goToSlide(slideIndex) {
+            currentSlide = slideIndex;
+            testimonialTrack.style.transform = `translateX(-${slideIndex * 100}%)`;
+
+            dots.forEach((dot, index) => {
+                if (index === slideIndex) {
+                    dot.classList.remove('bg-white/50');
+                    dot.classList.add('bg-white');
+                } else {
+                    dot.classList.remove('bg-white');
+                    dot.classList.add('bg-white/50');
+                }
+            });
+        }
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => goToSlide(index));
+        });
+
+        // Auto-rotate testimonials every 5 seconds
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % 3;
+            goToSlide(currentSlide);
+        }, 5000);
+
+        // Initialize first dot as active
+        goToSlide(0);
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 64; // Height of fixed nav
+                    const targetPosition = target.offsetTop - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Lazy load images
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.classList.add('loaded');
+                        observer.unobserve(img);
+                    }
+                });
+            });
+
+            document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
+
+        // Fade in elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        // Observe sections for fade-in animation
+        document.querySelectorAll('section > div').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
